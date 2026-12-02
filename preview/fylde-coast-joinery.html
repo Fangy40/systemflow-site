@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fylde Coast Joinery | Draft homepage</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: draft homepage for a Southport roofer — call bar, hero with review score, services, recent work placeholders, reviews, areas, quote form */
+:root{
+  --bg:#f5f6f7; --paper:#ffffff; --ink:#15202b; --muted:#56626f; --line:#dde2e7;
+  --slate:#2a2320; --slate-2:#3a302b; --brick:#a8662c; --brick-ink:#ffffff; --star:#e8b04a; --ok:#1f7a4d;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+p{margin:0}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:6px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;font-family:var(--body);cursor:pointer}
+.btn-brick{background:var(--brick);color:var(--brick-ink)}
+.btn-ghost{border-color:#ffffff66;color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brick);margin-bottom:8px}
+
+.draft{background:#fff4d6;color:#4a3a06;font-size:14px;text-align:center;border-bottom:1px solid #ecd796}
+.draft .wrap{padding-block:8px}
+
+header{background:var(--slate);color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:14px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:.01em;line-height:1.1}
+.logo small{display:block;font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.call{font-family:var(--display);font-weight:700;font-size:22px;color:#fff;text-decoration:none;white-space:nowrap}
+.call span{color:var(--star)}
+
+.hero{background:linear-gradient(180deg,var(--slate) 0%,var(--slate-2) 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-block:52px 60px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+.hero .lead{font-size:20px;color:#d4dce5;margin:18px 0 26px;max-width:36ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.score{background:#ffffff10;border:1px solid #ffffff2a;border-radius:12px;padding:24px;display:grid;gap:6px;min-width:0}
+.score .big{font-family:var(--display);font-size:64px;font-weight:800;line-height:1}
+.stars{color:var(--star);letter-spacing:2px;font-size:20px}
+.score p{color:#d4dce5;font-size:15px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-size:15px;color:#d4dce5}
+.trust b{color:#fff}
+
+section{padding-block:60px}
+.band{background:var(--paper);border-block:1px solid var(--line)}
+.head{max-width:640px;margin-bottom:30px}
+.head p{color:var(--muted);margin-top:10px}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px;min-width:0}
+.svc h3{font-size:21px;margin-bottom:6px}
+.svc p{color:var(--muted);font-size:16px}
+
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.job{min-width:0}
+.pic{aspect-ratio:4/3;max-width:100%;border-radius:8px;border:2px dashed var(--line);background:var(--bg);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;padding:12px}
+.job h3{font-size:19px;margin:12px 0 2px}
+.job p{color:var(--muted);font-size:15px}
+
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rev q{quotes:none;font-size:17px}
+.rev .src{margin-top:auto;font-size:14px;color:var(--muted)}
+.rev-cta{margin-top:20px;font-size:15px;color:var(--muted)}
+
+.areas-band{background:var(--slate);color:#fff}
+.areas{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.areas li{border:1px solid #ffffff3a;border-radius:999px;padding:6px 14px;font-weight:600}
+
+.quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.quote > *{min-width:0}
+.quote ul{padding-left:20px;color:var(--muted);margin:16px 0 0}
+form{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:24px;display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+.done{background:var(--ok);color:#fff;border-radius:6px;padding:12px 14px;font-weight:600}
+
+footer{background:var(--slate);color:#c6d0da;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px}
+
+@media (max-width:860px){
+  .hero .wrap,.quote{grid-template-columns:1fr}
+  .services,.jobs,.reviews{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .services,.jobs,.reviews,.row2{grid-template-columns:1fr}
+  .call{font-size:19px}
+  section{padding-block:46px}
+}
+
+
+.score .big{font-size:52px}
+.ph{color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="draft"><div class="wrap">Draft homepage prepared for Fylde Coast Joinery Ltd by SystemFlow Studio. Not live. Photos and details to be confirmed.</div></div>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Fylde Coast Joinery<small>Lytham St Annes &amp; the Fylde coast</small></div>
+    <a class="call" href="tel:+447425149637"><span>Call</span> 07425 149637</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" style="color:var(--star)">Joiners on the Fylde coast</p>
+      <h1>Quality joinery across the Fylde coast.</h1>
+      <p class="lead">Kitchens, doors and bespoke fitted wardrobes, with over 25 years&#x27; combined experience.</p>
+      <div class="ctas"><a class="btn btn-brick" href="#quote">Get a free quote</a><a class="btn btn-ghost" href="tel:+447425149637">Call us</a></div>
+      <div class="trust"><span><b>25+ years&#x27;</b> combined experience</span><span><b>Free</b> quotes</span><span><b>Limited</b> company</span></div>
+    </div>
+    <div class="score">
+      <span class="big">100%</span>
+      <span class="stars">★★★★★</span>
+      <p>recommend us on Facebook, from 20 reviews</p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">What we do</p>
+      <h2>Joinery services</h2>
+      <p>All aspects of joinery, finished to a high standard.</p>
+    </div>
+    <div class="services"><div class="svc"><h3>Kitchen fitting</h3><p>New kitchens fitted from your chosen supplier.</p></div><div class="svc"><h3>Door hanging</h3><p>Internal and external doors hung and fitted.</p></div><div class="svc"><h3>Bespoke fitted wardrobes</h3><p>Made-to-measure wardrobes and storage.</p></div><div class="svc"><h3>Skirting &amp; architrave</h3><p>Fitted neatly around the whole house.</p></div><div class="svc"><h3>Flooring</h3><p>Laminate and engineered wood flooring.</p></div><div class="svc"><h3>General joinery</h3><p>All aspects of joinery, big or small.</p></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Recent work</p>
+      <h2>Jobs we&#x27;ve completed</h2>
+      <p>Your own photos go here, straight from your phone or Facebook page.</p>
+    </div>
+    <div class="jobs"><div class="job"><div class="pic">Your photo:<br>fitted kitchen</div></div><div class="job"><div class="pic">Your photo:<br>bespoke wardrobes</div></div><div class="job"><div class="pic">Your photo:<br>internal doors</div></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Reviews</p>
+      <h2>What customers say</h2>
+    </div>
+    <div class="reviews">
+      <div class="rev"><span class="stars">★★★★★</span><p class="ph">Your best customer review goes here.</p><span class="src">Facebook review</span></div>
+      <div class="rev"><span class="stars">★★★★★</span><p class="ph">Your best customer review goes here.</p><span class="src">Facebook review</span></div>
+      <div class="rev"><span class="stars">★★★★★</span><p class="ph">Your best customer review goes here.</p><span class="src">Facebook review</span></div>
+    </div>
+    <p class="rev-cta">Recommend us on Facebook, from 20 reviews.</p>
+  </div>
+</section>
+
+<section class="areas-band">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--star)">Areas covered</p>
+    <h2>The Fylde coast and Lancashire</h2>
+    <ul class="areas"><li>Lytham St Annes</li><li>Poulton-le-Fylde</li><li>Blackpool</li><li>Fleetwood</li><li>Thornton-Cleveleys</li><li>Preston</li><li>Leyland</li><li>Chorley</li><li>Lancaster &amp; Morecambe</li></ul>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="wrap quote">
+    <div>
+      <p class="eyebrow">Free quotes</p>
+      <h2>Get a free quote</h2>
+      <p style="margin-top:12px;color:var(--muted)">Tell us what you need and we'll get back to you. Photos of the job help us give you a rough idea before we visit.</p>
+      <ul><li>Free, no-obligation quote</li><li>25+ years&#x27; combined experience</li><li>Tidy, careful work</li></ul>
+    </div>
+    <form id="qf" novalidate>
+      <div class="row2">
+        <label for="q-name">Your name<input id="q-name" autocomplete="name"></label>
+        <label for="q-phone">Phone<input id="q-phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label for="q-pc">Postcode<input id="q-pc" autocomplete="postal-code"></label>
+      <label for="q-job">What do you need?<select id="q-job"><option>Kitchen fitting</option><option>Doors</option><option>Fitted wardrobes</option><option>Skirting / architrave</option><option>Flooring</option><option>Something else</option></select></label>
+      <label for="q-msg">Details<textarea id="q-msg"></textarea></label>
+      <button class="btn btn-brick" type="submit">Send my enquiry</button>
+      <div class="done" id="q-done" hidden>Preview only. On the live site this goes straight to your email.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Fylde Coast Joinery Ltd · Lytham St Annes &amp; the Fylde coast</span>
+    <span>Draft by SystemFlow Studio · systemflowstudio.co.uk</span>
+  </div>
+</footer>
+
+<script>
+var f=document.getElementById('qf');if(f)f.addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('q-done').hidden=false;});
+</script>
+</body>
+</html>
